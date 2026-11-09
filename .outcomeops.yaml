@@ -1,0 +1,12 @@
+version: "1.0"
+code_generation:
+  backend: "csharp"
+project_context: |
+  csharp-shared is the PRODUCER repo in the C# cross-repo symbol-resolution test
+  pair (consumer = csharp-consumer). Namespace Shared.Math exports MathUtils.Add
+  and .Multiply; csharp-consumer uses Shared.Math and calls them across the repo
+  boundary (ADR-056).
+ingestion:
+  symbol_graph:
+    enabled: true
+    languages: ["csharp"]
